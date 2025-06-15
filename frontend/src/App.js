@@ -292,7 +292,74 @@ const Services = () => {
   );
 };
 
-// Contact Section
+// About Section
+const About = () => {
+  const [aboutInfo, setAboutInfo] = useState(null);
+
+  useEffect(() => {
+    const fetchAbout = async () => {
+      try {
+        const response = await axios.get(`${API}/about`);
+        setAboutInfo(response.data);
+      } catch (error) {
+        console.error('Error fetching about info:', error);
+      }
+    };
+    fetchAbout();
+  }, []);
+
+  if (!aboutInfo) return null;
+
+  return (
+    <section id="about" className="bg-gradient-to-b from-black to-gray-900 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl font-bold text-white mb-6">
+            About <span className="text-electric-blue">Bozza Brands</span>
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            {aboutInfo.tagline}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+          <div>
+            <h3 className="text-3xl font-bold text-white mb-6">Our Mission</h3>
+            <p className="text-lg text-gray-300 mb-8 leading-relaxed">
+              {aboutInfo.mission}
+            </p>
+            
+            <h3 className="text-3xl font-bold text-white mb-6">Our Vision</h3>
+            <p className="text-lg text-gray-300 mb-8 leading-relaxed">
+              {aboutInfo.vision}
+            </p>
+          </div>
+          
+          <div className="relative">
+            <img 
+              src="https://images.pexels.com/photos/7663144/pexels-photo-7663144.jpeg" 
+              alt="Technology Network" 
+              className="rounded-lg shadow-2xl border border-electric-blue/20"
+            />
+            <div className="absolute inset-0 bg-electric-blue/10 rounded-lg blur-xl"></div>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <h3 className="text-3xl font-bold text-white mb-8">Our Values</h3>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+            {aboutInfo.values.map((value, index) => (
+              <div key={index} className="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm border border-electric-blue/20">
+                <div className="text-electric-blue text-2xl mb-2">⚡</div>
+                <div className="text-white font-semibold">{value}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
