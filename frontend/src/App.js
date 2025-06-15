@@ -545,6 +545,7 @@ function App() {
               <Hero />
               <Stats />
               <Services />
+              <About />
               <Contact />
               <Footer />
             </div>
