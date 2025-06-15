@@ -382,5 +382,3 @@ echo "4. Deploy the backend API to your server"
 echo "5. Update CORS and API URLs for production"
 echo ""
 echo -e "${GREEN}✨ Your Bozza Brands website is ready for deployment!${NC}"
-EOF
-    </file>
