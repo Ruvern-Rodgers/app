@@ -375,6 +375,10 @@ async def get_about_info():
         )
         await db.about.insert_one(default_about.dict())
         return default_about.dict()
+    
+    # Remove the MongoDB ObjectId field before returning
+    if "_id" in about:
+        del about["_id"]
     return about
 
 @api_router.get("/stats")
