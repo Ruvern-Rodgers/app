@@ -1,7 +1,7 @@
 Bozza Brands Website Build Information
 =====================================
 
-Build Date: Sun Jun 15 22:38:06 UTC 2025
+Build Date: Sun Jun 15 22:38:51 UTC 2025
 Build Environment: Linux agent-env-c103bcc8-8965-4f24-953f-d04d4e156c5f 6.6.72+ #1 SMP Sat Apr 19 09:01:45 UTC 2025 aarch64 GNU/Linux
 Node Version: v20.19.2
 Yarn Version: 1.22.22
